@@ -1,0 +1,107 @@
+<section class="catalog" aria-labelledby="catalog-title">
+  <div class="heading">
+    <div><span class="eyebrow">CATÁLOGO</span><h1 id="catalog-title">Productos financieros</h1><p>Consulta y administra los productos registrados.</p></div>
+    <a class="btn btn-primary" routerLink="/products/new"><span aria-hidden="true" class="plus">+</span> Agregar</a>
+  </div>
+  @if (notice()) {
+    <div class="message success notification" role="status"><span>{{ notice() }}</span><button type="button" (click)="notice.set('')" aria-label="Cerrar mensaje">×</button></div>
+  }
+  <div class="toolbar">
+    <div class="search-box">
+      <svg aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="10.5" cy="10.5" r="6.5"/><path d="m16 16 5 5"/></svg>
+      <label class="sr-only" for="search">Buscar productos</label>
+      <input #searchInput id="search" type="search" placeholder="Buscar productos..." [value]="search()" (input)="setSearch(searchInput.value)">
+    </div>
+    <span class="filter-hint">Busca por nombre, descripción o ID</span>
+  </div>
+  <div class="table-card" [attr.aria-busy]="loading()">
+    <div class="table-scroll" tabindex="0" aria-label="Tabla de productos financieros" role="region" (scroll)="closeMenu()">
+      <table>
+        <thead><tr>
+          <th scope="col" class="logo-column">Logo</th>
+          <th scope="col">Nombre del producto</th>
+          <th scope="col">Descripción <span class="info" title="Características del producto financiero" aria-label="Características del producto financiero">i</span></th>
+          <th scope="col">Fecha de liberación <span class="info" title="Fecha de disponibilidad para clientes" aria-label="Fecha de disponibilidad para clientes">i</span></th>
+          <th scope="col">Fecha de revisión <span class="info" title="Fecha de revisión de condiciones" aria-label="Fecha de revisión de condiciones">i</span></th>
+          <th scope="col" class="action-column"><span class="sr-only">Acciones</span></th>
+        </tr></thead>
+        <tbody>
+          @if (loading()) {
+            @for (row of rowPlaceholders; track row) {
+              <tr aria-hidden="true" class="skeleton-row">
+                <td><div class="skeleton circle"></div></td>
+                @for (col of [1,2,3,4]; track col) { <td><div class="skeleton bar"></div></td> }
+                <td><div class="skeleton circle small"></div></td>
+              </tr>
+            }
+          } @else if (loadError()) {
+            <tr><td colspan="6"><div class="empty-state">
+              <strong>No se pudieron cargar los productos</strong>
+              <p role="alert">{{ loadError() }}</p>
+              <button class="btn btn-outline" type="button" (click)="load()">Reintentar</button>
+            </div></td></tr>
+          } @else {
+            @for (product of visible(); track product.id) {
+              <tr>
+                <td class="logo-column">
+                  @if (!product.logo || imageFailures().has(product.id)) {
+                    <span class="product-logo fallback" aria-hidden="true">{{ initials(product.name) }}</span>
+                  } @else {
+                    <img class="product-logo" [src]="product.logo" [alt]="'Logo de ' + product.name" loading="lazy" referrerpolicy="no-referrer" (error)="markImageFailed(product.id)">
+                  }
+                </td>
+                <td class="product-name"><strong>{{ product.name }}</strong><small>{{ product.id }}</small></td>
+                <td class="description">{{ product.description }}</td>
+                <td class="date">{{ displayDate(product.date_release) }}</td>
+                <td class="date">{{ displayDate(product.date_revision) }}</td>
+                <td class="action-column">
+                  <div class="product-actions">
+                    <button type="button" class="menu-trigger" [attr.aria-label]="'Acciones para ' + product.name" [attr.aria-expanded]="openMenuId() === product.id" (click)="toggleMenu($event, product.id)">⋮</button>
+                    @if (openMenuId() === product.id) {
+                      <div class="action-menu" [style.top.px]="menuPosition().top" [style.left.px]="menuPosition().left">
+                        <a [routerLink]="['/products', product.id, 'edit']">Editar</a>
+                        <button type="button" class="delete-action" (click)="askDelete(product)">Eliminar</button>
+                      </div>
+                    }
+                  </div>
+                </td>
+              </tr>
+            } @empty {
+              <tr><td colspan="6"><div class="empty-state">
+                <strong>{{ search().trim() ? 'No se encontraron coincidencias' : 'No hay productos registrados' }}</strong>
+                <p>{{ search().trim() ? 'Prueba con otro término de búsqueda.' : 'Agrega un producto para comenzar.' }}</p>
+                @if (search().trim()) { <button type="button" class="btn btn-outline" (click)="setSearch('')">Limpiar búsqueda</button> }
+              </div></td></tr>
+            }
+          }
+        </tbody>
+      </table>
+    </div>
+    <div class="table-footer">
+      <p aria-live="polite" class="count">
+        @if (loading()) { Cargando productos… }
+        @else if (loadError()) { No disponible }
+        @else {
+          <strong>{{ visible().length }}</strong> {{ visible().length === 1 ? 'Resultado' : 'Resultados' }}
+          @if (visible().length !== filtered().length) { <span>de {{ filtered().length }}</span> }
+        }
+      </p>
+      <div class="table-controls">
+        @if (!loading() && !loadError() && pageCount() > 1) {
+          <div class="pagination">
+            <button type="button" [disabled]="page() === 1" (click)="navigatePage(-1)" aria-label="Página anterior">‹</button>
+            <span>{{ page() }} / {{ pageCount() }}</span>
+            <button type="button" [disabled]="page() === pageCount()" (click)="navigatePage(1)" aria-label="Página siguiente">›</button>
+          </div>
+        }
+        <label for="page-size">Mostrar</label>
+        <select #sizeSelect id="page-size" [value]="pageSize()" (change)="setPageSize(sizeSelect.value)" [disabled]="loading() || !!loadError()">
+          <option value="5">5</option><option value="10">10</option><option value="20">20</option>
+        </select>
+      </div>
+    </div>
+  </div>
+</section>
+@if (selected(); as product) {
+  <app-confirm-dialog [productName]="product.name" [busy]="deleting()" [error]="deleteError()" (cancel)="cancelDelete()" (confirm)="confirmDelete()"/>
+}

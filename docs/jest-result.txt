@@ -1,0 +1,27 @@
+> reto-angular-productos-financieros@1.0.0 test:coverage
+> jest --runInBand --coverage
+------------------------------|---------|----------|---------|---------|-------------------
+File                          | % Stmts | % Branch | % Funcs | % Lines | Uncovered Line #s 
+------------------------------|---------|----------|---------|---------|-------------------
+All files                     |   98.39 |    93.86 |   98.73 |   99.01 |                   
+ app                          |     100 |      100 |     100 |     100 |                   
+  app.component.ts            |     100 |      100 |     100 |     100 |                   
+ app/core                     |   91.66 |       80 |   66.66 |      90 |                   
+  api-config.ts               |   88.88 |    66.66 |      50 |   86.66 | 6,17              
+  author-id.interceptor.ts    |     100 |      100 |     100 |     100 |                   
+ app/products                 |     100 |    97.56 |     100 |     100 |                   
+  product-utils.ts            |     100 |      100 |     100 |     100 |                   
+  product-validators.ts       |     100 |     93.1 |     100 |     100 | 26,33             
+  products.service.ts         |     100 |      100 |     100 |     100 |                   
+ app/products/form            |   97.32 |    93.87 |     100 |    98.9 |                   
+  product-form.component.ts   |   97.32 |    93.87 |     100 |    98.9 | 116               
+ app/products/list            |   98.97 |       85 |     100 |     100 |                   
+  product-list.component.ts   |   98.97 |       85 |     100 |     100 | 44-45,96          
+ app/shared                   |     100 |      100 |     100 |     100 |                   
+  confirm-dialog.component.ts |     100 |      100 |     100 |     100 |                   
+------------------------------|---------|----------|---------|---------|-------------------
+Test Suites: 6 passed, 6 total
+Tests:       53 passed, 53 total
+Snapshots:   0 total
+Time:        2.578 s, estimated 3 s
+Ran all test suites.

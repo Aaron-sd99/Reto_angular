@@ -1,0 +1,71 @@
+<section class="form-page" aria-labelledby="form-title">
+  <a routerLink="/products" class="back-link"><span aria-hidden="true">‹</span> Volver a productos</a>
+  <div class="form-card" [attr.aria-busy]="loading()">
+    <header class="form-heading">
+      <span class="eyebrow">{{ editing() ? 'EDICIÓN' : 'NUEVO PRODUCTO' }}</span>
+      <h1 id="form-title">{{ editing() ? 'Formulario de Edición' : 'Formulario de Registro' }}</h1>
+      <p>{{ editing() ? 'Actualiza la información del producto.' : 'Completa los datos del nuevo producto financiero.' }}</p>
+    </header>
+    @if (loading()) {
+      <div class="form-body skeleton" role="status">Cargando datos del producto…</div>
+    } @else if (loadError()) {
+      <div class="form-body">
+        <p role="alert" class="message">{{ loadError() }}</p>
+        <button type="button" (click)="loadProduct()" class="btn btn-outline">Reintentar</button>
+      </div>
+    } @else {
+      <form [formGroup]="form" (ngSubmit)="submit()" novalidate class="form-body">
+        @if (submitError()) { <p class="message" role="alert">{{ submitError() }}</p> }
+        <fieldset [disabled]="saving()">
+          <legend class="sr-only">Datos del producto</legend>
+          <div class="field-grid">
+            <div class="field">
+              <label for="id">ID</label>
+              <input id="id" formControlName="id" autocomplete="off" placeholder="Ej. trj-crd" [class.invalid]="fieldError('id')" [attr.aria-invalid]="!!fieldError('id')" aria-describedby="id-error">
+              @if (form.controls.id.pending) { <small class="field-hint" role="status">Verificando ID…</small> }
+              <small id="id-error" class="field-error" aria-live="polite">{{ fieldError('id') }}</small>
+              @if (form.controls.id.hasError('verificationUnavailable')) { <button class="retry-link" type="button" (click)="retryVerification()">Volver a verificar</button> }
+            </div>
+            <div class="field">
+              <label for="name">Nombre</label>
+              <input id="name" formControlName="name" placeholder="Ej. Tarjeta de crédito" [class.invalid]="fieldError('name')" [attr.aria-invalid]="!!fieldError('name')" aria-describedby="name-error">
+              <small id="name-error" class="field-error" aria-live="polite">{{ fieldError('name') }}</small>
+            </div>
+            <div class="field">
+              <label for="description">Descripción</label>
+              <input id="description" formControlName="description" placeholder="Describe el producto" [class.invalid]="fieldError('description')" [attr.aria-invalid]="!!fieldError('description')" aria-describedby="description-error">
+              <small id="description-error" class="field-error" aria-live="polite">{{ fieldError('description') }}</small>
+            </div>
+            <div class="field">
+              <label for="logo">Logo</label>
+              <input id="logo" formControlName="logo" inputmode="url" placeholder="https://sitio.com/logo.jpg" (blur)="normalizeLogo()" [class.invalid]="fieldError('logo')" [attr.aria-invalid]="!!fieldError('logo')" aria-describedby="logo-hint logo-error">
+              <small id="logo-hint" class="field-hint">Usa un enlace directo a PNG, JPG, WebP o SVG. Los enlaces de Bing Images se convierten automáticamente. Para un archivo de tu PC, selecciónalo abajo.</small>
+              @if (localUploadsEnabled) {
+                <label class="upload-control" [class.disabled]="uploadingLogo()" for="logo-file">
+                  <span aria-hidden="true">↑</span> {{ uploadingLogo() ? 'Cargando imagen…' : 'Seleccionar imagen local' }}
+                </label>
+                <input #logoFile id="logo-file" class="file-input" type="file" accept="image/png,image/jpeg,image/webp" [disabled]="uploadingLogo()" (change)="uploadLogo(logoFile.files?.[0], logoFile)">
+              }
+              <small id="logo-error" class="field-error" aria-live="polite">{{ fieldError('logo') }}</small>
+            </div>
+            <div class="field">
+              <label for="date-release">Fecha de liberación</label>
+              <input id="date-release" type="date" formControlName="date_release" [min]="minimumDate" max="9998-12-31" [class.invalid]="fieldError('date_release')" [attr.aria-invalid]="!!fieldError('date_release')" aria-describedby="release-error">
+              <small id="release-error" class="field-error" aria-live="polite">{{ fieldError('date_release') }}</small>
+            </div>
+            <div class="field">
+              <label for="date-revision">Fecha de revisión</label>
+              <input id="date-revision" type="date" formControlName="date_revision" [class.invalid]="fieldError('date_revision')" [attr.aria-invalid]="!!fieldError('date_revision')" aria-describedby="revision-hint revision-error">
+              <small id="revision-hint" class="field-hint">Calculada automáticamente: un año después.</small>
+              <small id="revision-error" class="field-error" aria-live="polite">{{ fieldError('date_revision') }}</small>
+            </div>
+          </div>
+          <div class="form-actions">
+            <button type="button" class="btn btn-secondary" (click)="reset()">Reiniciar</button>
+            <button class="btn btn-primary" type="submit" [disabled]="saving() || form.pending">{{ saving() ? 'Guardando…' : (editing() ? 'Guardar cambios' : 'Enviar') }}</button>
+          </div>
+        </fieldset>
+      </form>
+    }
+  </div>
+</section>

@@ -1,0 +1,42 @@
+{
+  "name": "reto-angular-productos-financieros",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "start": "ng serve",
+    "start:demo": "node scripts/start-demo.mjs",
+    "build": "ng build",
+    "build:demo": "ng build --configuration demo",
+    "test": "jest --runInBand",
+    "test:coverage": "jest --runInBand --coverage",
+    "test:e2e": "playwright test",
+    "typecheck": "tsc --noEmit -p tsconfig.app.json && tsc --noEmit -p tsconfig.spec.json && tsc --noEmit -p tsconfig.e2e.json"
+  },
+  "engines": {
+    "node": "^22.12.0 || ^24.0.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "@angular/common": "20.3.35",
+    "@angular/compiler": "20.3.35",
+    "@angular/core": "20.3.35",
+    "@angular/forms": "20.3.35",
+    "@angular/platform-browser": "20.3.35",
+    "@angular/router": "20.3.35",
+    "rxjs": "7.8.2",
+    "tslib": "2.8.1",
+    "zone.js": "0.15.1"
+  },
+  "devDependencies": {
+    "@angular/build": "20.3.43",
+    "@angular/cli": "20.3.43",
+    "@angular/compiler-cli": "20.3.35",
+    "@angular/platform-browser-dynamic": "20.3.35",
+    "@playwright/test": "1.65.2",
+    "@types/jest": "30.0.0",
+    "@types/node": "22.15.30",
+    "jest": "30.5.2",
+    "jest-environment-jsdom": "30.5.2",
+    "jest-preset-angular": "15.0.0",
+    "typescript": "5.9.2"
+  }
+}

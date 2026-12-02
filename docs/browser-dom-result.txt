@@ -1,0 +1,7 @@
+Running 5 tests using 1 worker
+  ✓  1 e2e/products.spec.ts:47:1 › F1–F3: listado, búsqueda, contador, límites y paginación (821ms)
+  ✓  2 e2e/products.spec.ts:68:1 › F4–F6: validaciones, alta, edición, cancelación y baja (1.8s)
+  ✓  3 e2e/products.spec.ts:107:1 › error de conexión visible y reintento exitoso (418ms)
+  ✓  4 e2e/products.spec.ts:118:1 › HTTP 206 y reintento de registro (985ms)
+  ✓  5 e2e/products.spec.ts:134:1 › responsive: tabla con scroll y formulario sin desborde horizontal (459ms)
+  5 passed (9.2s)

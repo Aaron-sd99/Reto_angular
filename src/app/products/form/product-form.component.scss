@@ -1,0 +1,27 @@
+.form-page {max-width:790px;padding:30px 24px 72px;margin:auto}
+.back-link {display:inline-flex;align-items:center;gap:8px;text-decoration:none;font-weight:700;font-size:13px;margin:6px 0 18px;color:var(--ink)}
+.back-link span {font-size:25px;line-height:1}
+.form-card {background:#fff;border:1px solid #e2e7ed;border-radius:9px;box-shadow:0 4px 20px #18315409;overflow:hidden}
+.form-heading {text-align:center;border-bottom:1px solid var(--line);padding:27px 18px 23px}
+.eyebrow {font-size:10px;letter-spacing:1.4px;color:#6d798b;font-weight:700}
+h1 {font-size:25px;letter-spacing:-.5px;color:var(--ink);margin:9px 0}
+.form-heading p {margin:0;color:var(--muted);font-size:13px;line-height:1.5}
+.form-body {padding:28px 34px 36px}
+.form-body .message {margin:0 0 20px}
+fieldset {border:0;padding:0;margin:0;min-width:0}
+.field-grid {display:grid;grid-template-columns:1fr 1fr;gap:16px 24px}
+.field {min-width:0}
+.field label {display:block;font-weight:700;color:#344459;font-size:13px;margin-bottom:8px}
+.field input {width:100%;height:44px;border:1px solid #bac5d2;border-radius:5px;background:white;color:var(--text);padding:0 11px;min-width:0}
+.field input:disabled {color:#68778d;background:#f0f2f5;border-color:#dfe4eb;opacity:1}
+.field input.invalid {border-color:#c73547;box-shadow:0 0 0 1px #c735471a}
+.field input::placeholder {color:#94a0b0}
+.field-error {color:var(--danger);font-size:12px;line-height:1.4;margin-top:5px;display:block;min-height:17px}
+.field-hint {color:var(--muted);font-size:11px;display:block;margin-top:5px;line-height:1.5}
+.upload-control {display:inline-flex;align-items:center;gap:6px;margin-top:9px;color:var(--ink);font-size:12px;font-weight:700;cursor:pointer}
+.upload-control span {font-size:16px;line-height:1}.upload-control.disabled {opacity:.6;cursor:wait}.file-input {position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;clip-path:inset(50%)}
+.retry-link {background:none;border:0;padding:0;color:var(--ink);text-decoration:underline;font-size:12px}
+.form-actions {display:flex;justify-content:center;gap:20px;margin-top:27px}
+.form-actions .btn {min-width:140px}
+.skeleton {color:var(--muted);min-height:240px;display:grid;place-items:center}
+@media(max-width:580px){.form-page{padding:20px 14px 45px}.form-body{padding:22px 20px 28px}.field-grid{grid-template-columns:1fr;gap:12px}.form-actions{gap:10px}.form-actions .btn{min-width:0;flex:1;padding-inline:10px}h1{font-size:22px}}

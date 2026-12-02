@@ -1,0 +1,34 @@
+@font-face { font-family: 'Catalog Sans'; src: url('/fonts/noto-sans-regular.woff') format('woff'); font-style: normal; font-weight: 400; font-display: swap; }
+@font-face { font-family: 'Catalog Sans'; src: url('/fonts/noto-sans-bold.woff') format('woff'); font-style: normal; font-weight: 700; font-display: swap; }
+:root {
+  color-scheme: light;
+  --ink: #183154;
+  --text: #26364a;
+  --muted: #647085;
+  --line: #e2e7ee;
+  --panel: #fff;
+  --background: #f2f4f8;
+  --accent: #f6d548;
+  --danger: #ae2636;
+  --success: #176448;
+  font-family: "Catalog Sans", Arial, Helvetica, sans-serif;
+  font-size: 14px;
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: radial-gradient(circle at 50% -10%, #fffbe9 0, var(--background) 32rem); color: var(--text); min-width: 320px; }
+button, input, select { font: inherit; }
+button, a { -webkit-tap-highlight-color: transparent; }
+button { cursor: pointer; }
+a { color: var(--ink); }
+:focus-visible { outline: 3px solid #245da9; outline-offset: 3px; }
+button:disabled { cursor: not-allowed; opacity: .6; }
+.btn { border: 1px solid transparent; min-height: 42px; border-radius: 7px; padding: 10px 24px; font-weight: 700; color: var(--ink); display: inline-flex; justify-content: center; align-items: center; text-decoration: none; gap: 8px; transition: transform .16s ease, box-shadow .16s ease, background-color .16s ease; }
+.btn-primary { background: var(--accent); box-shadow: 0 2px 0 #d4b620, 0 5px 14px #d4b62033; }
+.btn-primary:hover:not(:disabled) { background: #efc72a; transform: translateY(-1px); box-shadow: 0 3px 0 #d4b620, 0 8px 18px #d4b62044; }
+.btn-secondary { background: #e8ecf3; }
+.btn-secondary:hover:not(:disabled) { background: #dce3ee; transform: translateY(-1px); }
+.btn-outline { border-color: #cbd3de; background: #fff; padding: 8px 16px; min-height: 36px; }
+.message { border: 1px solid #ead0d4; background: #fff5f6; color: #8a2330; border-radius: 6px; padding: 14px 16px; line-height: 1.5; }
+.message.success { border-color: #c3ded1; background: #edf9f2; color: var(--success); }
+.sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; border: 0; overflow: hidden; clip: rect(0,0,0,0); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition-duration: .01ms !important; animation-duration: .01ms !important; } }
